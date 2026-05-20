@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracker</title>
+</head>
+<body>
+    <h1>Task Tracker</h1>
+    <h2>User: {{ request.user.username }}
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <input type="submit" value="Logout" />
+        </form>
+    </h2>
+
+    <div>
+        <form method="post" action="/add/task">
+            {% csrf_token %}
+            <h2>Add Task</h2>
+            <input type="text" name="title" placeholder="Task title" />
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <div>
+        <h2>Incomplete Tasks</h2>
+        {% if tasks %}
+            <table style="border-collapse: collapse;">
+                <tr>
+                    <th style="border: 1px solid #ccc; padding: 5px;">Task</th>
+                    <th style="border: 1px solid #ccc; padding: 5px;">Action</th>
+                </tr>
+                {% for task in tasks %}
+                    <tr>
+                        <td style="border: 1px solid #ccc; padding: 5px;">{{ task.title }}</td>
+                        <td style="border: 1px solid #ccc; padding: 5px;">
+                            <a href="/complete/{{ task.id }}">Mark as completed</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No incomplete tasks. Add one above!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
